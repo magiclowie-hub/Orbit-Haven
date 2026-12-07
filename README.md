@@ -12,20 +12,22 @@ Use **Save / Load** for up to 15 manual snapshots alongside the automatic save. 
 
 ## Mission: restore the hypergate
 
-Explore **Nexus** to locate the abandoned hypergate, then build its three upgrades using materials and research. Complete the final upgrade to win. Your existing save can continue; if Nexus was previously discovered, the gate is already available.
+Explore **Nexus** to locate the abandoned hypergate. Find components by exploring **Vega**, **Draco** and **Eos**, then build its three upgrades using materials and research. Research survey drives I and II to reach more distant systems. Complete the final upgrade to win. Your existing save can continue; if Nexus was previously discovered, the gate is already available.
 
-Emergencies occur periodically: oxygen leaks and power faults hurt production, while pirate raids threaten your materials. Resolve an emergency for 20 materials before its timer runs out, or suffer the consequences. Emergencies pause while the game is closed; other resources continue to simulate as described below.
+Emergencies occur periodically: oxygen leaks and power faults hurt production, while pirate raids threaten your materials. Resolve an emergency for 20 materials before its timer runs out, or suffer the consequences. A warship can repel pirates instead, taking hull damage. Attacks become stronger as the gate is repaired. Emergencies pause while the game is closed; other resources continue to simulate as described below.
 
 ## How to play
 
 - Build modules adjacent to your station, and manage energy, oxygen, materials and crew happiness.
 - Send your mining ship out to collect materials. Upgrade it with research.
-- Explore nine systems on the sector map. They use four encounter types with choices; random encounters may also occur as time passes.
+- Explore nine systems on the sector map. They offer several encounter types with choices; random encounters may also occur as time passes.
 - Build a warship to fight pirates, repair it and send it on patrol. Combat damage varies, and a ship can be destroyed.
-- Befriend merchants and trade materials for research. Research reactor, weapon and mining upgrades. Each upgrade shows its cost and how much research you have; gain research over time or through encounters.
+- Befriend merchants and trade materials for research. Research reactor, weapon, shield, survey drive and mining upgrades. Each upgrade shows its cost and how much research you have; gain research over time or through encounters.
 - Keep oxygen above zero. If it stays at zero for 60 consecutive seconds, the game ends. Use **New game** to try again.
 
 The simulation also advances while the page is closed or in the background, up to a maximum of eight hours each time it resumes. Encounters wait for your decision. Results are saved locally; clearing browser data can remove your save.
+
+Complete optional contracts for extra materials and research. Each reward can be claimed once.
 
 ## Project files
 
@@ -39,4 +41,4 @@ The simulation also advances while the page is closed or in the background, up t
 
 ## Current scope
 
-This is an early prototype. Crew animation is decorative rather than individual crew simulation; systems and encounter types are limited. Combat and diplomacy are simplified, and there is no multiplayer.
+This is an early prototype. Crew animation is decorative rather than individual crew simulation; systems and encounter types are limited; playtime and balance still need playtesting. Combat and diplomacy are simplified, and there is no multiplayer.
