@@ -10,6 +10,10 @@ Open `index.html` in a modern browser. No installation, build tools or server ar
 
 The tutorial opens the first time you play and highlights each part of the interface. Use Next and Back to navigate, or skip it; reopen it any time with **Tutorial** in the header. The simulation pauses during the tour. Your tutorial preference is stored in this browser independently of save slots.
 
+## Removing modules
+
+Choose **Remove module** above the station grid, then select a built room and confirm. You recover half the original construction cost, rounded down. The core cannot be removed, and rooms cannot be removed if doing so would disconnect any remaining room from the core. Removing a room immediately affects its capacity, resources and workplaces. Choose **Exit demolition** to build again.
+
 ## Crew
 
 Every crew member has energy, morale and an assignment. Each active engineer needs a generator and produces +1 energy per second. Each active scientist needs a laboratory and produces +1 research per 10 seconds. An active medic needs a medical bay and increases the crew morale target by 8. Each room supports one worker; laboratories and medical bays need station energy. Roles without a free workplace have no bonus and do not lose energy working. Workers below 20 energy or morale provide no role bonus. Assign rest to recover energy; quarters speed up recovery and add capacity. Recruit crew for 30 materials when capacity permits, up to 12. Crew need oxygen and appear around the station.

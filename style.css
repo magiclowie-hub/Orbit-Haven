@@ -18,3 +18,4 @@ body{background:radial-gradient(ellipse at 18% 0%,#20334f 0,transparent 32%),rad
 .room-lab .module-art{color:#d8b8ff;background:radial-gradient(circle,#71508c,#28213d)}.room-medical .module-art{color:#b4ffdb;background:radial-gradient(circle,#427e6f,#193b38)}
 /* An irregular sector map stays readable on narrow screens. */
 .star-map-scroll{overflow-x:auto;border-radius:10px}.star-map{min-width:720px;height:540px}@media(max-width:700px){.star-map{height:540px}.star-map-scroll{overscroll-behavior-x:contain}}
+.demolish-toggle{margin:0 0 8px;border-color:#a66b68;color:#ffcdc4}.demolish-toggle.active{background:#713e42;border-color:#ffaba2;color:white}.demolishable{cursor:pointer!important;border-color:#ff938e!important;box-shadow:0 0 10px #f36d6766!important}.demolishable:hover{filter:brightness(1.25)}#demolish-hint:empty{display:none}
