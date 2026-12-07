@@ -12,7 +12,7 @@ Open `index.html` in een moderne browser. Er is geen installatie of server nodig
 - Zuurstofmodules produceren zuurstof zolang de energieproductie voldoende is; bemanning verbruikt zuurstof.
 - Verblijven geven extra slaapplaatsen. Je start met twee bemanningsleden; nieuwe bemanning toevoegen zit nog niet in dit prototype.
 - Kantines verbeteren de tevredenheid. Te weinig energie of zuurstof maakt de bemanning ontevreden.
-- Materialen komen langzaam bij. Gebruik ze om nieuwe modules te bouwen.
+- Materialen komen langzaam bij. Stuur daarnaast je mijnschip via **Stuur mijnschip uit** op expeditie: na 30 seconden brengt het 25 materialen mee. Er kan één expeditie tegelijk lopen. Gebruik de materialen om modules te bouwen.
 
 De simulatie loopt alleen zolang het tabblad open is. Dit is een prototype: er zijn nog geen rondlopende bemanningsleden, gebeurtenissen of een verliesconditie.
 
