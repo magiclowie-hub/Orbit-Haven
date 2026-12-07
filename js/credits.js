@@ -1,2 +1,3 @@
-function updateCredits(){document.getElementById('credits-text').textContent=window.language==='nl'?'Spelidee en richting: Lowie · Tester: Robbedoes 🍌 · Code en ondersteuning: gemaakt met ChatGPT.':'Game concept and direction: Lowie · Tester: Robbedoes 🍌 · Code and assistance: made with ChatGPT.';}
+function updateCredits(){document.getElementById('credits-text').textContent=window.language==='nl'?'Spelidee en richting: Lowie · Tester: Robbedoes 🍌 · Code en ondersteuning: gemaakt met ChatGPT.':'Game concept and direction: Lowie · Tester: Robbedoes 🍌 · Assistance: made with ChatGPT.';}
 document.getElementById('credits-toggle').onclick=()=>{const p=document.getElementById('credits-panel');p.hidden=!p.hidden;updateCredits();if(!p.hidden)p.scrollIntoView({behavior:'smooth',block:'center'});};document.getElementById('credits-close').onclick=()=>{document.getElementById('credits-panel').hidden=true;};
+Code and
