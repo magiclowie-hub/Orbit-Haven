@@ -6,6 +6,16 @@ Orbit Haven is a browser-based space station management and exploration game ins
 
 Open `index.html` in a modern browser. No installation, build tools or server are required. The game starts in English; use the language selector to switch between English and Dutch. Your language choice and game progress are stored in the browser. Saves are separate for each browser and website address. **New game** resets your station.
 
+## Save slots
+
+Use **Save / Load** for up to 15 manual snapshots alongside the automatic save. Save, load or delete each slot; overwriting and loading require confirmation. Loading replaces the current automatic save, so save that game in another slot first if you want to keep it. Manual snapshots stay unchanged until you overwrite or delete them and do not simulate time while stored. Saves are local to the same browser and site address; clearing site data can remove them.
+
+## Mission: restore the hypergate
+
+Explore **Nexus** to locate the abandoned hypergate, then build its three upgrades using materials and research. Complete the final upgrade to win. Your existing save can continue; if Nexus was previously discovered, the gate is already available.
+
+Emergencies occur periodically: oxygen leaks and power faults hurt production, while pirate raids threaten your materials. Resolve an emergency for 20 materials before its timer runs out, or suffer the consequences. Emergencies pause while the game is closed; other resources continue to simulate as described below.
+
 ## How to play
 
 - Build modules adjacent to your station, and manage energy, oxygen, materials and crew happiness.
@@ -23,6 +33,8 @@ The simulation also advances while the page is closed or in the background, up t
 - `style.css` — presentation and animations
 - `game.js` — station, resources, simulation and saving
 - `galaxy.js` — exploration, encounters, fleet and research
+- `mission.js` — campaign objective and emergencies
+- `saves.js` — manual save slots
 - `translations.js` — English and Dutch interface text
 
 ## Current scope
