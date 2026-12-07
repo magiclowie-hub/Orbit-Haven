@@ -6,6 +6,10 @@ Orbit Haven is a browser-based space station management and exploration game ins
 
 Open `index.html` in a modern browser. No installation, build tools or server are required. The game starts in English; use the language selector to switch between English and Dutch. Your language choice and game progress are stored in the browser. Saves are separate for each browser and website address. **New game** resets your station.
 
+## Tutorial
+
+The tutorial opens the first time you play and highlights each part of the interface. Use Next and Back to navigate, or skip it; reopen it any time with **Tutorial** in the header. The simulation pauses during the tour. Your tutorial preference is stored in this browser independently of save slots.
+
 ## Save slots
 
 Use **Save / Load** for up to 15 manual snapshots alongside the automatic save. Save, load or delete each slot; overwriting and loading require confirmation. Loading replaces the current automatic save, so save that game in another slot first if you want to keep it. Manual snapshots stay unchanged until you overwrite or delete them and do not simulate time while stored. Saves are local to the same browser and site address; clearing site data can remove them.
@@ -37,6 +41,7 @@ Complete optional contracts for extra materials and research. Each reward can be
 - `galaxy.js` — exploration, encounters, fleet and research
 - `mission.js` — campaign objective and emergencies
 - `saves.js` — manual save slots
+- `tutorial.js` — guided tour
 - `translations.js` — English and Dutch interface text
 
 ## Current scope
