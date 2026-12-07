@@ -22,4 +22,3 @@ De tijd loopt alleen zolang het tabblad actief is. Je kunt terugvallen op de lan
 - `style.css` — uiterlijk en responsive layout
 - `game.js` — station, hulpbronnen, mijnbouw en opslag
 - `galaxy.js` — sterrenkaart, ontmoetingen, onderzoek en vloot
-- 
