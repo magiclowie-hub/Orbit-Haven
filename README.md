@@ -60,16 +60,16 @@ Complete optional contracts for extra materials and research. Each reward can be
 ## Project files
 
 - `index.html` — page structure
-- `style.css` — presentation and animations
-- `game.js` — station, resources, simulation and saving
-- `crew.js` — individual crew, roles, needs and recruiting
-- `mining.js` — mining ship upgrades and expeditions
-- `command.js` — persistent alerts and panel layout
-- `galaxy.js` — exploration, encounters, fleet and research
-- `mission.js` — campaign objective and emergencies
-- `saves.js` — manual save slots
-- `tutorial.js` — guided tour
-- `translations.js` — English and Dutch interface text
+- `css/style.css` — presentation and animations
+- `js/game.js` — station, resources, simulation and saving
+- `js/crew.js` — individual crew, roles, needs and recruiting
+- `js/mining.js` — mining ship upgrades and expeditions
+- `js/command.js` — persistent alerts and panel layout
+- `js/galaxy.js` — exploration, encounters, fleet and research
+- `js/mission.js` — campaign objective and emergencies
+- `js/saves.js` — manual save slots
+- `js/tutorial.js` — guided tour
+- `js/translations.js` — English and Dutch interface text
 
 ## Current scope
 
@@ -86,3 +86,7 @@ Modes are selected at the beginning of a new game: relaxed and survival affect e
 Select a discovered system under Sector command. Survey its planet for 10 research, collect surface materials once, and build an outpost for 50 materials to generate a recurring income. Fleet missions return after 30 seconds; rewards vary by ship class. Improve a faction relationship to 2 and pay 30 materials to sign a treaty with recurring benefits. These are simplified systems, not fully simulated fleets or colonies.
 
 Hardcore uses only the current automatic save and blocks manual save/load while active. Custom mode lets you choose the emergency interval before the game starts. Modes can be chosen during the tutorial or immediately after a new game.
+
+## v0.10.2
+
+Manual save slots can be named. A crew member assigned as manager automatically rests workers at 30 energy and restores their previous assignment at 80; the manager also rests and resumes. After a victory select Continue playing to return to the same station. The core cannot be damaged or dismantled; it supplies 2 base energy. The Credits button identifies the game director, tester and code assistance. CSS and JavaScript are organized in folders; keep them when distributing the game.
