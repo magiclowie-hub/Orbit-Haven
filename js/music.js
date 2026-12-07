@@ -1,0 +1,8 @@
+// Original synthesized ambient soundtrack. Playback starts only on user request.
+let musicContext=null,musicTimer=null,musicStep=0;
+const chords=[[110,164.81,220],[98,146.83,196],[87.31,130.81,174.61],[82.41,123.47,164.81]];
+const melody=[220,329.63,293.66,246.94,196,293.66,261.63,220,174.61,261.63,220,196,164.81,246.94,220,196];
+function musicLabel(){document.getElementById('music-toggle').textContent=window.language==='nl'?(musicTimer?'Muziek: aan':'Muziek: uit'):(musicTimer?'Music: on':'Music: off');}
+function ambientVoice(freq,start,duration,volume,type='sine'){const osc=musicContext.createOscillator(),gain=musicContext.createGain();osc.type=type;osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,start);gain.gain.exponentialRampToValueAtTime(volume,start+.7);gain.gain.exponentialRampToValueAtTime(.0001,start+duration);osc.connect(gain);gain.connect(musicContext.destination);osc.start(start);osc.stop(start+duration+.1);}
+function playTone(){if(!musicContext)return;const now=musicContext.currentTime,step=musicStep++;if(step%4===0)chords[Math.floor(step/4)%chords.length].forEach((note,i)=>ambientVoice(note,now+i*.09,9,.012,'triangle'));ambientVoice(melody[step%melody.length],now,3.8,.018);if(step%8===0)ambientVoice(chords[Math.floor(step/4)%chords.length][0]/2,now,9,.015);}
+document.getElementById('music-toggle').onclick=async()=>{if(musicTimer){clearInterval(musicTimer);musicTimer=null;if(musicContext){await musicContext.close();musicContext=null;}musicLabel();return;}try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;musicContext=new AudioCtx();await musicContext.resume();playTone();musicTimer=setInterval(playTone,1800);musicLabel();}catch{musicContext=null;musicLabel();}};
