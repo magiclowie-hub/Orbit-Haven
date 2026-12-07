@@ -6,6 +6,18 @@ Orbit Haven is a browser-based space station management and exploration game ins
 
 Open `index.html` in a modern browser. No installation, build tools or server are required. The game starts in English; use the language selector to switch between English and Dutch. Your language choice and game progress are stored in the browser. Saves are separate for each browser and website address. **New game** resets your station.
 
+## Command center
+
+Emergencies and critical resource warnings appear in a fixed banner while you scroll. Choose **Go to mission** to jump to the mission panel. Use **Edit layout** to drag panels by their handles or move them with the arrow buttons; panels can be collapsed, and **Reset layout** restores the original order. Layout preferences are saved in the current browser separately from game saves.
+
+## Morale
+
+Station morale is the overall station value. Each crew member also has individual crew morale, which gradually approaches a target based on station morale, facilities and overcrowding. The two values are related but can differ.
+
+## Crew health
+
+An expired emergency injures a random crew member. Someone with less than 30 health cannot provide a role bonus. An active medic in a powered medical bay can treat a crew member for 10 materials, restoring 25 health and 15 morale. A canteen allows a morale break for 5 materials, restoring 15 morale, even without a medic.
+
 ## Tutorial
 
 The tutorial opens the first time you play and highlights each part of the interface. Use Next and Back to navigate, or skip it; reopen it any time with **Tutorial** in the header. The simulation pauses during the tour. Your tutorial preference is stored in this browser independently of save slots.
@@ -48,6 +60,7 @@ Complete optional contracts for extra materials and research. Each reward can be
 - `game.js` — station, resources, simulation and saving
 - `crew.js` — individual crew, roles, needs and recruiting
 - `mining.js` — mining ship upgrades and expeditions
+- `command.js` — persistent alerts and panel layout
 - `galaxy.js` — exploration, encounters, fleet and research
 - `mission.js` — campaign objective and emergencies
 - `saves.js` — manual save slots
@@ -57,3 +70,9 @@ Complete optional contracts for extra materials and research. Each reward can be
 ## Current scope
 
 This is an early prototype. Crew movement is decorative; assigned roles, energy and morale affect the simulation; systems and encounter types are limited; playtime and balance still need playtesting. Combat and diplomacy are simplified, and there is no multiplayer.
+
+## Sector command expansion
+
+The Sector command panel provides a prototype of faction exchanges, additional ships, branch research, system information, room repairs, turn-based pirate combat and alternative victories. Ship construction is a limited foundation: a support miner is functional, while other extra classes are tracked but do not yet fly independent missions. Some branches are prerequisites or have small bonuses. Crew gain experience and traits; stress affects morale. These features are still experimental and require playtesting.
+
+Modes are selected at the beginning of a new game: relaxed and survival affect emergency frequency; sandbox removes the normal gate victory. Story is the default. Layout presets and optional alert sounds are available in the header.
