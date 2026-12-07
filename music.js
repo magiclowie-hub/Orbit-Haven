@@ -1,0 +1,6 @@
+// Original synthesized ambient music; browsers require a user gesture to start audio.
+let musicContext=null,musicTimer=null,musicStep=0;
+const musicNotes=[110,164.81,220,246.94,196,146.83,220,164.81];
+function musicLabel(){document.getElementById('music-toggle').textContent=window.language==='nl'?(musicTimer?'Muziek: aan':'Muziek: uit'):(musicTimer?'Music: on':'Music: off');}
+function playTone(){if(!musicContext)return;const now=musicContext.currentTime,osc=musicContext.createOscillator(),gain=musicContext.createGain();osc.type='sine';osc.frequency.value=musicNotes[musicStep++%musicNotes.length];gain.gain.setValueAtTime(0.0001,now);gain.gain.exponentialRampToValueAtTime(.035,now+.8);gain.gain.exponentialRampToValueAtTime(.0001,now+3.5);osc.connect(gain);gain.connect(musicContext.destination);osc.start(now);osc.stop(now+3.6);}
+document.getElementById('music-toggle').onclick=async()=>{if(musicTimer){clearInterval(musicTimer);musicTimer=null;if(musicContext){await musicContext.close();musicContext=null;}musicLabel();return;}try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;musicContext=new AudioCtx();await musicContext.resume();playTone();musicTimer=setInterval(playTone,2300);musicLabel();}catch{musicContext=null;musicLabel();}};
