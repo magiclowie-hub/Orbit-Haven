@@ -1,17 +1,23 @@
 // Sector tiers control access; already discovered systems in old saves remain discovered.
-function systemTier(i){return [0,0,0,1,1,0,1,2,2,1][i] ?? 2;}
+function systemTier(i){return [0,0,0,1,1,0,1,2,2,1,0,1,1,2,2,2][i] ?? 2;}
 function rangeLevel(g){return g.tech.drive2?2:g.tech.drive1?1:0;}
 const systems = [
- {name:'Thuis', kind:'Jouw station', x:10,y:50},
- {name:'Lyra', kind:'Onbekend signaal', x:25,y:20},
- {name:'Vega', kind:'Asteroïdenveld', x:40,y:70},
- {name:'Orion', kind:'Onbekend signaal', x:62,y:22},
- {name:'Nexus', kind:'Ruïnes', x:82,y:74},
- {name:'Altair', kind:'Asteroïdenveld', x:24,y:78, encounter:2},
- {name:'Cygnus', kind:'Onbekend signaal', x:43,y:38, encounter:5},
- {name:'Draco', kind:'Onbekend signaal', x:69,y:60, encounter:3},
- {name:'Eos', kind:'Ruïnes', x:87,y:30, encounter:6},
- {name:'Kepler', kind:'Asteroïdenveld', x:52,y:92, encounter:7}
+ {name:'Thuis', kind:'Jouw station', x:11,y:18},
+ {name:'Lyra', kind:'Onbekend signaal', x:33,y:11},
+ {name:'Vega', kind:'Asteroïdenveld', x:54,y:22},
+ {name:'Orion', kind:'Onbekend signaal', x:77,y:9},
+ {name:'Nexus', kind:'Ruïnes', x:89,y:38},
+ {name:'Altair', kind:'Asteroïdenveld', x:11,y:43, encounter:2},
+ {name:'Cygnus', kind:'Onbekend signaal', x:35,y:35, encounter:5},
+ {name:'Draco', kind:'Onbekend signaal', x:65,y:43, encounter:3},
+ {name:'Eos', kind:'Ruïnes', x:83,y:68, encounter:6},
+ {name:'Kepler', kind:'Asteroïdenveld', x:12,y:70, encounter:7},
+ {name:'Sirius', kind:'Onbekend signaal', x:36,y:60, encounter:1},
+ {name:'Arcturus', kind:'Asteroïdenveld', x:58,y:67, encounter:2},
+ {name:'Bellatrix', kind:'Onbekend signaal', x:18,y:91, encounter:5},
+ {name:'Rigel', kind:'Ruïnes', x:40,y:84, encounter:6},
+ {name:'Aquila', kind:'Onbekend signaal', x:66,y:91, encounter:3},
+ {name:'Vesper', kind:'Ruïnes', x:87,y:91, encounter:4}
 ];
 const discoveries = {
  1:{title:'Eerste contact', text:'Een vreedzame handelsgemeenschap begroet je schip. Wat doe je?', choices:[['Handel drijven','trade'],['Kennis uitwisselen','knowledge']]},
@@ -40,9 +46,11 @@ function choice(action){if(state.gameOver||state.mission?.won)return;initGalaxy(
 function buyTech(id){if(state.gameOver||state.mission?.won)return;initGalaxy();const g=state.galaxy;const costs={reactor:35,weapons:45,mining:30,drive1:40,drive2:80,shields:55};if(!costs[id]||g.tech[id]||g.science<costs[id]||(id==='drive2'&&!g.tech.drive1))return;g.science-=costs[id];g.tech[id]=true;act(({reactor:'Verbeterde reactoren onderzocht.',weapons:'Laserwapens onderzocht.',mining:'Mijnlasers onderzocht.',drive1:'Verkenningsmotor I onderzocht.',drive2:'Verkenningsmotor II onderzocht.',shields:'Schilden onderzocht.'})[id]);}
 function buildShip(){if(state.gameOver||state.mission?.won)return;initGalaxy();const g=state.galaxy;if(g.ship||state.materials<60)return;changeMaterial(-60);g.ship=true;g.hull=100;act('Gevechtsschip gebouwd.');}
 function repairShip(){if(state.gameOver||state.mission?.won)return;initGalaxy();const g=state.galaxy;if(!g.ship||g.hull>=100||state.materials<15)return;changeMaterial(-15);g.hull=100;act('Gevechtsschip gerepareerd.');}
-window.galaxyTick=()=>{initGalaxy();const g=state.galaxy;if(g.remaining>0){g.remaining--;if(g.remaining===0){g.discovered.push(g.target);g.encounter=systems[g.target].encounter || g.target;log(`${systems[g.target].name} bereikt: nieuwe ontmoeting!`);g.target=null;}}if(state.seconds%10===0)g.science=Math.min(999,g.science+1);if(g.patrol>0){g.patrol--;if(g.patrol===0){changeMaterial(15);g.science+=5;log('Patrouille teruggekeerd: +15 materialen en +5 onderzoek.');}}if(state.seconds%90===0 && g.encounter===null && !g.remaining){const pool=[1,2,3,4,5,6,7];g.encounter=pool[Math.floor(Math.random()*pool.length)];log('Een nieuw willekeurig signaal ontvangen!');}};
+window.galaxyTick=()=>{initGalaxy();const g=state.galaxy;if(g.remaining>0){g.remaining--;if(g.remaining===0){g.discovered.push(g.target);g.encounter=systems[g.target].encounter || g.target;log(`${systems[g.target].name} bereikt: nieuwe ontmoeting!`);g.target=null;}}if(state.seconds%10===0)g.science=Math.min(999,g.science+1+(window.crewBonus?window.crewBonus('scientist'):0));if(g.patrol>0){g.patrol--;if(g.patrol===0){changeMaterial(15);g.science+=5;log('Patrouille teruggekeerd: +15 materialen en +5 onderzoek.');}}if(state.seconds%90===0 && g.encounter===null && !g.remaining){const pool=[1,2,3,4,5,6,7];g.encounter=pool[Math.floor(Math.random()*pool.length)];log('Een nieuw willekeurig signaal ontvangen!');}};
 window.renderGalaxy=()=>{initGalaxy();const g=state.galaxy;
- $('galaxy').innerHTML=`<div class="star-map"><div class="nebula nebula-one"></div><div class="nebula nebula-two"></div><div class="map-orbit orbit-one"></div><div class="map-orbit orbit-two"></div>${systems.map((s,i)=>`<button class="star ${g.discovered.includes(i)?'discovered':''} ${g.target===i?'travelling':''}" style="left:${s.x}%;top:${s.y}%" data-system="${i}" aria-label="${s.name}, ${g.discovered.includes(i)?s.kind:'onverkend'}"><span>✦</span><strong>${s.name}</strong><small>${g.discovered.includes(i)?s.kind:systemTier(i)>rangeLevel(g)?mt('Drive '+systemTier(i),'Motor '+systemTier(i)):mt('Uncharted','Onverkend')}</small></button>`).join('')}</div><p class="map-status">${g.remaining?`✦ Verkenningsschip onderweg naar ${systems[g.target].name}: ${g.remaining} seconden`:g.encounter!==null?'✦ Los eerst de ontmoeting op.':'✦ Klik op een onverkend systeem om je schip uit te sturen.'}</p>`;
+ const oldMap=document.querySelector('.star-map-scroll');const mapScroll=oldMap?oldMap.scrollLeft:0;
+ $('galaxy').innerHTML=`<div class="star-map-scroll"><div class="star-map"><div class="nebula nebula-one"></div><div class="nebula nebula-two"></div><div class="map-orbit orbit-one"></div><div class="map-orbit orbit-two"></div>${systems.map((s,i)=>`<button class="star ${g.discovered.includes(i)?'discovered':''} ${g.target===i?'travelling':''}" style="left:${s.x}%;top:${s.y}%" data-system="${i}" aria-label="${s.name}, ${g.discovered.includes(i)?s.kind:'onverkend'}"><span>✦</span><strong>${s.name}</strong><small>${g.discovered.includes(i)?s.kind:systemTier(i)>rangeLevel(g)?mt('Drive '+systemTier(i),'Motor '+systemTier(i)):mt('Uncharted','Onverkend')}</small></button>`).join('')}</div></div><p class="map-status">${g.remaining?`✦ Verkenningsschip onderweg naar ${systems[g.target].name}: ${g.remaining} seconden`:g.encounter!==null?'✦ Los eerst de ontmoeting op.':'✦ Klik op een onverkend systeem om je schip uit te sturen.'}</p>`;
+ const newMap=document.querySelector('.star-map-scroll');if(newMap)newMap.scrollLeft=mapScroll;
  document.querySelectorAll('[data-system]').forEach(b=>b.onclick=()=>explore(Number(b.dataset.system)));
  const encounter=g.encounter!==null?discoveries[g.encounter]:null;$('encounter').innerHTML=encounter?`<div class="encounter"><span class="eyebrow">NIEUWE ONTMOETING</span><h3>${encounter.title}</h3><p>${encounter.text}</p><div class="choices">${encounter.choices.map(([label,id])=>`<button data-choice="${id}">${label}</button>`).join('')}</div></div>`:'';document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>choice(b.dataset.choice));
  $('science-status').textContent=`${g.science} onderzoek · +1 per 10 seconden · Ontdek systemen voor meer onderzoek`;const techs=[['reactor','Verbeterde reactoren','Generators leveren +2 extra energie',35],['weapons','Laserwapens','Minder schade tijdens gevechten',45],['mining','Mijnlasers','Mijnexpedities leveren 15 extra materialen',30],['drive1',mt('Survey drive I','Verkenningsmotor I'),mt('Reach middle systems','Bereik middelste systemen'),40],['drive2',mt('Survey drive II','Verkenningsmotor II'),mt('Reach distant systems; requires drive I','Bereik verre systemen; vereist motor I'),80],['shields',mt('Deflector shields','Afweerschilden'),mt('Reduce combat damage by 12','Verminder gevechtsschade met 12'),55]];

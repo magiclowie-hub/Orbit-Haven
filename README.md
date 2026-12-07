@@ -10,6 +10,10 @@ Open `index.html` in a modern browser. No installation, build tools or server ar
 
 The tutorial opens the first time you play and highlights each part of the interface. Use Next and Back to navigate, or skip it; reopen it any time with **Tutorial** in the header. The simulation pauses during the tour. Your tutorial preference is stored in this browser independently of save slots.
 
+## Crew
+
+Every crew member has energy, morale and an assignment. Each active engineer needs a generator and produces +1 energy per second. Each active scientist needs a laboratory and produces +1 research per 10 seconds. An active medic needs a medical bay and increases the crew morale target by 8. Each room supports one worker; laboratories and medical bays need station energy. Roles without a free workplace have no bonus and do not lose energy working. Workers below 20 energy or morale provide no role bonus. Assign rest to recover energy; quarters speed up recovery and add capacity. Recruit crew for 30 materials when capacity permits, up to 12. Crew need oxygen and appear around the station.
+
 ## Save slots
 
 Use **Save / Load** for up to 15 manual snapshots alongside the automatic save. Save, load or delete each slot; overwriting and loading require confirmation. Loading replaces the current automatic save, so save that game in another slot first if you want to keep it. Manual snapshots stay unchanged until you overwrite or delete them and do not simulate time while stored. Saves are local to the same browser and site address; clearing site data can remove them.
@@ -23,8 +27,8 @@ Emergencies occur periodically: oxygen leaks and power faults hurt production, w
 ## How to play
 
 - Build modules adjacent to your station, and manage energy, oxygen, materials and crew happiness.
-- Send your mining ship out to collect materials. Upgrade it with research.
-- Explore nine systems on the sector map. They offer several encounter types with choices; random encounters may also occur as time passes.
+- Send your mining ship out to collect materials. In the mining panel, upgrade cargo, thrusters and scanners up to three levels with materials. Cargo adds 10 materials per level; thrusters shorten trips by 4 seconds per level; scanners add 3 research per level. Mining laser research still adds 15 materials. Trip duration and rewards are fixed when it launches.
+- Explore fifteen systems on the sector map. They offer several encounter types with choices; random encounters may also occur as time passes.
 - Build a warship to fight pirates, repair it and send it on patrol. Combat damage varies, and a ship can be destroyed.
 - Befriend merchants and trade materials for research. Research reactor, weapon, shield, survey drive and mining upgrades. Each upgrade shows its cost and how much research you have; gain research over time or through encounters.
 - Keep oxygen above zero. If it stays at zero for 60 consecutive seconds, the game ends. Use **New game** to try again.
@@ -38,6 +42,8 @@ Complete optional contracts for extra materials and research. Each reward can be
 - `index.html` — page structure
 - `style.css` — presentation and animations
 - `game.js` — station, resources, simulation and saving
+- `crew.js` — individual crew, roles, needs and recruiting
+- `mining.js` — mining ship upgrades and expeditions
 - `galaxy.js` — exploration, encounters, fleet and research
 - `mission.js` — campaign objective and emergencies
 - `saves.js` — manual save slots
@@ -46,4 +52,4 @@ Complete optional contracts for extra materials and research. Each reward can be
 
 ## Current scope
 
-This is an early prototype. Crew animation is decorative rather than individual crew simulation; systems and encounter types are limited; playtime and balance still need playtesting. Combat and diplomacy are simplified, and there is no multiplayer.
+This is an early prototype. Crew movement is decorative; assigned roles, energy and morale affect the simulation; systems and encounter types are limited; playtime and balance still need playtesting. Combat and diplomacy are simplified, and there is no multiplayer.
