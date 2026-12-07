@@ -10,9 +10,9 @@ Open `index.html` in a modern browser. No installation, build tools or server ar
 
 - Build modules adjacent to your station, and manage energy, oxygen, materials and crew happiness.
 - Send your mining ship out to collect materials. Upgrade it with research.
-- Explore the four systems on the sector map. Each offers an encounter with choices; random encounters may also occur as time passes.
+- Explore nine systems on the sector map. They use four encounter types with choices; random encounters may also occur as time passes.
 - Build a warship to fight pirates, repair it and send it on patrol. Combat damage varies, and a ship can be destroyed.
-- Befriend merchants and trade materials for research. Research reactor, weapon and mining upgrades.
+- Befriend merchants and trade materials for research. Research reactor, weapon and mining upgrades. Each upgrade shows its cost and how much research you have; gain research over time or through encounters.
 - Keep oxygen above zero. If it stays at zero for 60 consecutive seconds, the game ends. Use **New game** to try again.
 
 The simulation also advances while the page is closed or in the background, up to a maximum of eight hours each time it resumes. Encounters wait for your decision. Results are saved locally; clearing browser data can remove your save.
